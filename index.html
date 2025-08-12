@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OIA – Modern Real Estate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="./styles/style.css"/>
+  <style>
+    :root{
+      --navy:#0a0f1c;
+      --brand:#f59e0b;
+      --brand-light:#fbbf24;
+      --ink:#0f172a;
+      --muted:#64748b;
+      --white:#ffffff;
+      --gray-50:#f8fafc;
+      --gray-100:#f1f5f9;
+      --gray-200:#e2e8f0;
+      --gray-300:#cbd5e1;
+      --gray-800:#1e293b;
+
+      --glass-1: rgba(15,23,42,.35);
+      --glass-2: rgba(15,23,42,.55);
+      --glass-bd: rgba(255,255,255,.15);
+      --glass-blur: 12px;
+
+      --input-bg:#ffffff;
+      --input-bd:#e2e8f0;
+
+      --shadow-sm:0 1px 2px rgba(0,0,0,.05);
+      --shadow-md:0 4px 6px -1px rgba(0,0,0,.1);
+      --shadow-lg:0 10px 15px -3px rgba(0,0,0,.1);
+      --shadow-xl:0 20px 25px -5px rgba(0,0,0,.1);
+      --shadow-2xl:0 25px 50px -12px rgba(0,0,0,.25);
+      
+      --radius-sm:8px;
+      --radius-md:12px;
+      --radius-lg:16px;
+      --radius-xl:20px;
+      --radius-2xl:24px;
+      --radius-pill:9999px;
+
+      --container:1280px;
+      --transition:all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Modern Reset */
+    *{ box-sizing:border-box; margin:0; padding:0 }
+    html{ scroll-behavior:smooth }
+    html,body{ height:100% }
+    body{
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size:15px; line-height:1.6; color:var(--ink);
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+    .container{ max-width:var(--container); margin:0 auto; padding:0 24px }
+.lang-chip{display:inline-flex;align-items:center;gap:8px}
+.flag{width:18px;height:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+
+    /* Modern Topbar */
+    .topbar{ 
+      background:linear-gradient(135deg, var(--navy), #1e293b); 
+      color:var(--gray-200); font-size:13px; font-weight:500;
+    }
+    .topbar .row{ 
+      height:40px; display:flex; align-items:center; justify-content:flex-end; gap:12px;
+    }
+
+    /* Modern Navbar */
+    .navbar{ 
+      background:rgba(255,255,255,.95); 
+      backdrop-filter:blur(12px);
+      position:sticky; top:0; z-index:50; 
+      border-bottom:1px solid var(--gray-200);
+    }
+    .nav-row{ height:80px; display:flex; align-items:center }
+    .logo{ height:38px; margin-right:auto; }
+    .nav-links{ 
+      display:flex; gap:32px; font-weight:600; 
+      position:absolute; left:50%; transform:translateX(-50%);
+    }
+    .nav-links a{
+      position:relative; color:var(--ink); text-decoration:none; 
+      padding:8px 4px; display:inline-flex; align-items:center; gap:6px;
+      transition:var(--transition); font-size:14px;
+    }
+    .nav-links a::after{
+      content:''; position:absolute; left:0; right:0; bottom:-2px;
+      height:2px; background:transparent; transform:scaleX(0); 
+      transform-origin:center; transition:var(--transition);
+    }
+    .nav-links a:hover{ color:var(--brand) }
+    .nav-links a:hover::after{ background:var(--brand); transform:scaleX(1) }
+    .nav-links a.is-accent{ color:var(--brand) }
+    .nav-links a.is-accent::after{ background:var(--brand); transform:scaleX(1) }
+
+    .nav-cta{ margin-left:auto; display:flex; gap:16px; align-items:center }
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; cursor:pointer;
+      padding:12px 24px; border-radius:var(--radius-pill);
+      border:1px solid var(--gray-300); background:var(--white); 
+      color:var(--ink); font-weight:600; font-size:14px;
+      transition:var(--transition);
+    }
+    .btn.primary{ 
+      background:linear-gradient(135deg, var(--brand), var(--brand-light)); 
+      border-color:var(--brand); color:var(--white);
+      box-shadow:var(--shadow-md);
+    }
+    .btn:hover{ 
+      transform:translateY(-2px); 
+      box-shadow:var(--shadow-lg);
+    }
+    .btn.primary:hover{
+      box-shadow:var(--shadow-xl);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu-btn{
+      display:none; width:40px; height:40px; border:none; 
+      background:none; cursor:pointer; position:relative;
+      align-items:center; justify-content:center;
+    }
+    .mobile-menu-btn span{
+      display:block; width:24px; height:2px; background:var(--ink);
+      position:relative; transition:var(--transition);
+    }
+    .mobile-menu-btn span::before,
+    .mobile-menu-btn span::after{
+      content:''; position:absolute; left:0; width:100%; height:2px;
+      background:var(--ink); transition:var(--transition);
+    }
+    .mobile-menu-btn span::before{ top:-8px }
+    .mobile-menu-btn span::after{ top:8px }
+    
+    .mobile-menu-btn.active span{ background:transparent }
+    .mobile-menu-btn.active span::before{ 
+      transform:rotate(45deg); top:0; 
+    }
+    .mobile-menu-btn.active span::after{ 
+      transform:rotate(-45deg); top:0; 
+    }
+
+    .mobile-menu{
+      position:fixed; top:120px; left:0; right:0; 
+      background:var(--white); border-bottom:1px solid var(--gray-200);
+      transform:translateY(-100%); opacity:0; visibility:hidden;
+      transition:var(--transition); z-index:40; box-shadow:var(--shadow-lg);
+    }
+    .mobile-menu.active{
+      transform:translateY(0); opacity:1; visibility:visible;
+    }
+    .mobile-menu nav{
+      padding:24px; display:flex; flex-direction:column; gap:20px;
+    }
+    .mobile-menu a{
+      color:var(--ink); text-decoration:none; font-weight:600;
+      padding:12px 0; border-bottom:1px solid var(--gray-200);
+    }
+    .mobile-menu a:last-child{ border-bottom:none }
+    .mobile-menu a.is-accent{ color:var(--brand) }
+
+
+    /* === Mobile side drawer === */
+.mobile-drawer{position:fixed; inset:0; z-index:70; display:none}
+.mobile-drawer.is-open{display:block}
+
+/* backdrop */
+.mobile-drawer .md-backdrop{
+  position:absolute; inset:0; background:rgba(0,0,0,.45);
+  opacity:0; transition:opacity .25s ease;
+}
+.mobile-drawer.is-open .md-backdrop{opacity:1}
+
+/* panel (slides from left) */
+.mobile-drawer .md-panel{
+  position:absolute; left:0; top:0; height:100%; width:min(85vw,360px);
+  background:#fff; box-shadow:0 10px 40px rgba(0,0,0,.25);
+  border-right:1px solid var(--gray-200);
+  transform:translateX(-100%); transition:transform .25s ease;
+  display:flex; flex-direction:column; padding:20px 16px 24px;
+}
+.mobile-drawer.is-open .md-panel{transform:translateX(0)}
+
+.md-close{align-self:flex-end; background:transparent; border:0; font-size:24px; cursor:pointer}
+.md-links{display:flex; flex-direction:column; gap:12px; margin-top:8px}
+.md-links a{ text-decoration:none; color:var(--ink); font-weight:700; padding:10px 8px; border-radius:10px }
+.md-links a:hover{ background:var(--gray-50) }
+
+/* show hamburger on mobile */
+@media (max-width:768px){
+  .mobile-menu-btn{display:flex}
+}
+    /* Modern Hero */
+    .hero{ position:relative; height:85vh; min-height:700px; overflow:hidden }
+    .hero__bg{ position:absolute; inset:0; overflow:hidden }
+    .hero__bg-img{
+      position:absolute; inset:-5% 0;
+      background:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075') center/cover no-repeat;
+      transform:translateY(0); will-change:transform; 
+      filter:brightness(0.85) saturate(1.1);
+    }
+    .hero__overlay{
+      position:absolute; inset:0;
+      background:linear-gradient(135deg, rgba(10,15,28,.7) 0%, rgba(15,23,42,.4) 50%, rgba(10,15,28,.8) 100%);
+    }
+
+    .hero__inner{ 
+      position:relative; z-index:2; 
+      padding-top:12vh; display:flex; flex-direction:column; gap:32px;
+    }
+    .headline{
+      margin:0; color:var(--white); 
+      font-weight:900; font-size:clamp(36px, 5vw, 68px); 
+      line-height:1.1; letter-spacing:-0.02em;
+      text-shadow:0 4px 20px rgba(0,0,0,.3);
+      animation:fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Modern Stats */
+    .stats{
+      display:flex; gap:32px; align-items:center; width:max-content;
+      padding:20px 32px; border-radius:var(--radius-xl);
+      background:rgba(255,255,255,.1);
+      border:1px solid rgba(255,255,255,.2);
+      color:var(--white); box-shadow:var(--shadow-2xl);
+      backdrop-filter:blur(var(--glass-blur));
+      animation:fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both 0.2s;
+    }
+    .stat{ display:flex; flex-direction:column; gap:4px; align-items:center }
+    .stat b{ font-size:28px; font-weight:800; letter-spacing:-0.01em }
+    .stat span{ font-size:12px; font-weight:500; opacity:0.9; letter-spacing:0.05em }
+    .divider{ width:1px; height:36px; background:rgba(255,255,255,.3) }
+
+    /* Modern CTA Float */
+    .cta-float{
+      position:absolute; right:32px; top:75%; transform:translateY(-50%);
+      background:linear-gradient(135deg, var(--brand), var(--brand-light));
+      color:var(--white); font-weight:700; border-radius:var(--radius-pill);
+      padding:16px 24px; display:inline-flex; align-items:center; gap:10px;
+      border:1px solid rgba(255,255,255,.1); box-shadow:var(--shadow-xl);
+      text-decoration:none; font-size:14px;
+      transition:var(--transition);
+      animation:fadeIn 0.6s ease 0.4s both;
+    }
+    .cta-float:hover{ 
+      transform:translateY(-50%) scale(1.05); 
+      box-shadow:var(--shadow-2xl);
+    }
+
+    /* Modern Search */
+    .search-wrap{ position:absolute; left:0; right:0; bottom:32px; z-index:2 }
+    .search{
+      background:rgba(255,255,255,.95);
+      border:1px solid rgba(255,255,255,.2);
+      border-radius:var(--radius-2xl); padding:24px; 
+      box-shadow:var(--shadow-2xl);
+      backdrop-filter:blur(16px);
+      animation:fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both 0.3s;
+    }
+    .search__tabs{ 
+      display:flex; gap:20px; align-items:center; 
+      padding:8px 16px; margin-bottom:20px;
+    }
+    .switch{ 
+      display:inline-flex; border-radius:var(--radius-pill); 
+      border:1px solid var(--gray-300); background:var(--gray-100); 
+      overflow:hidden; padding:4px;
+    }
+    .switch button{
+      padding:10px 20px; border:0; background:transparent; 
+      cursor:pointer; font-weight:600; color:var(--muted); 
+      transition:var(--transition); border-radius:var(--radius-pill);
+      font-size:13px;
+    }
+    .switch button.active{ 
+      background:var(--white); color:var(--ink);
+      box-shadow:var(--shadow-sm);
+    }
+    .reset{ 
+      color:var(--muted); display:inline-flex; gap:8px; 
+      align-items:center; font-weight:600; text-decoration:none;
+      transition:var(--transition); font-size:13px;
+    }
+    .reset:hover{ color:var(--brand) }
+
+    .search__grid{ 
+      display:grid; 
+      grid-template-columns:1.5fr repeat(4,1fr) 160px; 
+      gap:16px; align-items:end;
+    }
+    .field,.select{
+      background:var(--input-bg); border:2px solid var(--input-bd);
+      border-radius:var(--radius-lg); padding:14px 16px; width:100%; 
+      color:var(--ink); font-weight:500; font-size:14px;
+      transition:var(--transition);
+    }
+    .field:focus,.select:focus{
+      outline:none; border-color:var(--brand);
+      box-shadow:0 0 0 3px rgba(245,158,11,.1);
+    }
+    .select{ 
+      appearance:none; 
+      background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+      background-position:right 12px center; background-repeat:no-repeat; background-size:16px;
+    }
+    .btn-search{ 
+      width:100%; border:0; border-radius:var(--radius-lg); 
+      padding:14px 20px; font-weight:700; font-size:14px;
+      background:linear-gradient(135deg, var(--brand), var(--brand-light)); 
+      color:var(--white); cursor:pointer;
+      transition:var(--transition);
+    }
+    .btn-search:hover{ 
+      transform:translateY(-1px); 
+      box-shadow:var(--shadow-lg);
+    }
+
+    /* Mobile Filter Button & Modal */
+    .mobile-filter-btn{
+      display:none; width:100%; padding:16px; 
+      background:linear-gradient(135deg, var(--brand), var(--brand-light));
+      color:var(--white); border:none; border-radius:var(--radius-lg);
+      font-weight:700; font-size:16px; cursor:pointer;
+      align-items:center; justify-content:center; gap:8px;
+    }
+
+    .filter-modal{
+      position:fixed; inset:0; z-index:100; 
+      background:rgba(0,0,0,.5); backdrop-filter:blur(4px);
+      display:none; align-items:flex-end;
+    }
+    .filter-modal.active{ display:flex }
+    
+    .filter-modal__content{
+      background:var(--white); border-radius:var(--radius-2xl) var(--radius-2xl) 0 0;
+      padding:24px; width:100%; max-height:80vh; overflow-y:auto;
+      transform:translateY(100%); animation:slideUp 0.3s ease forwards;
+    }
+    
+    .filter-modal__header{
+      display:flex; align-items:center; justify-content:space-between;
+      margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--gray-200);
+    }
+    
+    .filter-modal__title{
+      font-size:20px; font-weight:700; color:var(--navy);
+    }
+    
+    .filter-close{
+      width:32px; height:32px; border:none; background:var(--gray-100);
+      border-radius:50%; cursor:pointer; display:flex; align-items:center;
+      justify-content:center; font-size:18px; color:var(--ink);
+    }
+
+    /* Modern Section Headers */
+    .section{
+      padding:80px 0;
+      background:var(--white);
+    }
+    .section-header{
+      margin-bottom:48px;
+    }
+    .section-title{
+      display:flex; align-items:center; gap:16px; margin-bottom:16px;
+    }
+    .section-accent{
+      width:6px; height:40px; background:linear-gradient(135deg, var(--brand), var(--brand-light));
+      border-radius:3px;
+    }
+    .section-title h2{
+      font-size:clamp(28px, 3vw, 42px); font-weight:800; 
+      color:var(--navy); letter-spacing:-0.01em; margin:0;
+    }
+    .section-subtitle{
+      color:var(--muted); font-size:16px; max-width:600px;
+      font-weight:500; line-height:1.6;
+    }
+
+    .section__tabs{ 
+      display:flex; gap:12px; justify-content:center;
+      margin-top:24px;
+    }
+    .tab{
+      padding:12px 24px; border-radius:var(--radius-pill); 
+      border:2px solid var(--gray-200); background:var(--white);
+      color:var(--muted); font-weight:600; cursor:pointer;
+      transition:var(--transition); font-size:14px;
+    }
+    .tab.is-active{ 
+      background:var(--brand); border-color:var(--brand); 
+      color:var(--white); box-shadow:var(--shadow-md);
+    }
+    .tab:hover:not(.is-active){
+      border-color:var(--brand); color:var(--brand);
+    }
+
+    /* Modern Carousel */
+    .lp-carousel{ position:relative; margin-top:32px; }
+    .lp-viewport{ overflow:hidden; }
+    .lp-track{
+      display:flex; gap:24px; padding:8px 0;
+      transition:transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change:transform;
+    }
+    .lp-nav{
+      position:absolute; inset:0; display:flex; 
+      align-items:center; justify-content:space-between;
+      pointer-events:none; padding:0 -20px;
+    }
+    .lp-btn{
+      pointer-events:auto; width:48px; height:48px; 
+      border-radius:var(--radius-md);
+      display:grid; place-items:center; 
+      border:2px solid var(--gray-200);
+      background:var(--white); color:var(--ink); 
+      cursor:pointer; font-size:20px; font-weight:600;
+      transition:var(--transition);
+      box-shadow:var(--shadow-lg);
+      z-index:10;
+    }
+    .lp-btn:hover{ 
+      transform:scale(1.1); 
+      box-shadow:var(--shadow-xl);
+      border-color:var(--brand);
+      color:var(--brand);
+    }
+    .lp-btn:disabled{
+      opacity:0.4; cursor:not-allowed; transform:none;
+      border-color:var(--gray-200); color:var(--muted);
+    }
+
+    /* Modern Cards */
+    .card{
+      width:340px; flex:0 0 auto; background:var(--white); 
+      border:1px solid var(--gray-200); border-radius:var(--radius-xl); 
+      overflow:hidden; transition:var(--transition);
+      box-shadow:var(--shadow-md);
+    }
+    .card:hover{
+      transform:translateY(-8px); box-shadow:var(--shadow-2xl);
+      border-color:var(--gray-300);
+    }
+    .card__media{ position:relative; aspect-ratio:16/10; background:var(--gray-100); }
+    .card__img{
+      position:absolute; inset:0; 
+      background:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075') center/cover no-repeat;
+      transition:var(--transition);
+    }
+    .card:hover .card__img{ transform:scale(1.05) }
+    .badge{
+      position:absolute; top:12px; left:12px; 
+      background:linear-gradient(135deg, var(--brand), var(--brand-light)); 
+      color:var(--white); font-weight:700; font-size:12px;
+      padding:8px 12px; border-radius:var(--radius-pill);
+      box-shadow:var(--shadow-md);
+    }
+    .type-chip{
+      position:absolute; bottom:12px; left:12px; 
+      background:rgba(0,0,0,.7); color:var(--white);
+      padding:6px 12px; border-radius:var(--radius-md); 
+      font-size:12px; font-weight:500;
+      backdrop-filter:blur(8px);
+    }
+    .card__body{ padding:20px; }
+    .price{ 
+      font-weight:800; font-size:24px; color:var(--navy);
+      margin-bottom:8px;
+    }
+    .title{ 
+      font-weight:700; font-size:16px; color:var(--ink);
+      margin-bottom:4px;
+    }
+    .sub{ 
+      color:var(--muted); font-size:14px; font-weight:500;
+      margin-bottom:16px;
+    }
+    .meta{ 
+      display:flex; gap:16px; color:var(--muted); 
+      font-size:13px; font-weight:500; margin-bottom:16px;
+      flex-wrap:wrap;
+    }
+    .meta span{ display:inline-flex; align-items:center; gap:6px }
+    .actions{ display:flex; gap:10px; margin-bottom:16px; }
+    .pill-btn{ 
+      flex:1; padding:10px 12px; border:2px solid var(--gray-200); 
+      border-radius:var(--radius-md); background:var(--white); 
+      cursor:pointer; font-weight:600; font-size:13px;
+      color:var(--ink); transition:var(--transition);
+    }
+    .pill-btn:hover{
+      border-color:var(--brand); color:var(--brand);
+      background:var(--gray-50);
+    }
+    .agent{ 
+      display:flex; align-items:center; gap:10px;
+      padding-top:16px; border-top:1px solid var(--gray-200);
+    }
+    .avatar{ 
+      width:28px; height:28px; border-radius:50%; 
+      background:linear-gradient(135deg, var(--brand), var(--brand-light));
+    }
+
+    /* Modern Off-Plan Section */
+    .op {
+      padding:80px 0;
+      background:linear-gradient(135deg, var(--gray-50), var(--white));
+    }
+
+    .op__panel{
+      background:var(--white);
+      border-radius:var(--radius-2xl);
+      padding:40px 32px;
+      box-shadow:var(--shadow-xl);
+      border:1px solid var(--gray-200);
+    }
+
+    .op__row-top{
+      display:grid; grid-template-columns:60px 1fr 60px; 
+      align-items:center; gap:24px; margin-bottom:32px;
+    }
+    .op__navbtn{
+      width:60px; height:60px; border-radius:var(--radius-lg);
+      border:2px solid var(--gray-200); background:var(--white); 
+      color:var(--ink); display:grid; place-items:center; 
+      cursor:pointer; font-size:24px; font-weight:600;
+      transition:var(--transition); box-shadow:var(--shadow-md);
+    }
+    .op__navbtn:hover{ 
+      transform:scale(1.05); box-shadow:var(--shadow-lg);
+      border-color:var(--brand); color:var(--brand);
+    }
+    .op__navbtn:disabled{
+      opacity:0.4; cursor:not-allowed; transform:none;
+    }
+
+    .op__name{
+      text-align:center; font-weight:800; font-size:32px; 
+      letter-spacing:-0.01em; color:var(--navy);
+    }
+
+    .op__tabs{
+      display:flex; gap:24px; justify-content:center; 
+      flex-wrap:wrap; font-weight:600; color:var(--muted); 
+      margin-bottom:32px;
+    }
+    .op__tab{
+      border:none; background:transparent; cursor:pointer; 
+      padding:8px 0; position:relative; font-size:14px;
+      transition:var(--transition);
+    }
+    .op__tab:hover{ color:var(--brand) }
+    .op__tab.is-active{ color:var(--navy) }
+    .op__tab.is-active::after{
+      content:''; position:absolute; left:0; right:0; bottom:-8px; 
+      height:3px; background:var(--brand); border-radius:2px;
+    }
+
+    /* Modern Project Card */
+    .op-card{
+      background:var(--gray-50); border:1px solid var(--gray-200); 
+      border-radius:var(--radius-xl); padding:32px; 
+      display:grid; grid-template-columns:1.2fr 1fr; gap:32px;
+      align-items:stretch; box-shadow:var(--shadow-lg);
+    }
+
+    .op-card__img{
+      border-radius:var(--radius-lg);
+      background:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075') center/cover no-repeat;
+      min-height:320px;
+    }
+
+    .op-card__text{
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    .op-card__desc{
+      color:var(--muted); font-size:16px; line-height:1.6; 
+      margin:0 0 24px; font-weight:500;
+    }
+    .op-list{ 
+      margin:24px 0; padding:0; list-style:none; 
+    }
+    .op-list li{ 
+      margin:12px 0; display:flex; justify-content:space-between;
+      padding:8px 0; border-bottom:1px solid var(--gray-200);
+    }
+    .op-list b{ color:var(--ink); font-weight:600; }
+    .op-list .val{ color:var(--navy); font-weight:700; }
+    .op__cta{
+      display:inline-flex; align-items:center; gap:12px; 
+      padding:16px 28px; background:linear-gradient(135deg, var(--brand), var(--brand-light));
+      color:var(--white); border:none; border-radius:var(--radius-pill); 
+      font-weight:700; cursor:pointer; font-size:14px;
+      transition:var(--transition); box-shadow:var(--shadow-md);
+      width:fit-content;
+    }
+    .op__cta:hover{
+      transform:translateY(-2px); box-shadow:var(--shadow-lg);
+    }
+
+    /* WhatsApp Button */
+    .whatsapp-float {
+      position:fixed; bottom:24px; right:24px;
+      width:64px; height:64px; background:#25D366;
+      border-radius:50%; box-shadow:var(--shadow-xl);
+      display:flex; align-items:center; justify-content:center;
+      z-index:999; transition:var(--transition);
+      text-decoration:none;
+    }
+    .whatsapp-float img { width:32px; height:32px; }
+    .whatsapp-float:hover { 
+      transform:scale(1.1); box-shadow:var(--shadow-2xl);
+    }
+
+    /* Skeleton Loading */
+    .skel{
+      position:relative; overflow:hidden; 
+      background:linear-gradient(90deg, var(--gray-200), var(--gray-100), var(--gray-200));
+      background-size:200% 100%; border-radius:var(--radius-md);
+      animation:shimmer 1.5s infinite;
+    }
+    .skel-line{ height:16px; margin:8px 0; }
+    .skel-btn{ height:40px; border-radius:var(--radius-md); }
+    @keyframes shimmer{ 
+      0%{ background-position:200% 0 } 
+      100%{ background-position:-200% 0 } 
+    }
+
+    /* Animations */
+    @keyframes fadeUp{ 
+      from{ opacity:0; transform:translateY(32px)} 
+      to{ opacity:1; transform:translateY(0)} 
+    }
+    @keyframes fadeIn{ from{ opacity:0 } to{ opacity:1 } }
+    @keyframes slideUp{
+      from{ transform:translateY(100%) }
+      to{ transform:translateY(0) }
+    }
+
+    /* Responsive Design */
+    @media (max-width:1280px){ 
+      .cta-float{ display:none }
+      .card{ width:320px }
+    }
+    
+    @media (max-width:1024px){ 
+      .search__grid{ grid-template-columns:1fr 1fr 1fr; gap:12px }
+      .op-card{ grid-template-columns:1fr; gap:24px }
+      .nav-links{ position:static; transform:none }
+      .lp-nav{ display:none } /* Hide desktop carousel nav on tablet */
+    }
+    
+    @media (max-width:768px){
+      .container{ padding:0 20px }
+      
+      /* Mobile Navigation */
+      .nav-links{ display:none }
+      .nav-cta .btn{ display:none }
+      .mobile-menu-btn{ display:flex }
+      
+      /* Mobile Hero */
+      .headline{ font-size:clamp(28px, 8vw, 48px) }
+      .hero{ height:100vh; min-height:600px }
+      
+      /* Mobile Search */
+      .search__grid{ display:none }
+      .mobile-filter-btn{ display:flex }
+      .search{ padding:20px }
+      .search__tabs{ flex-direction:column; gap:16px; align-items:stretch }
+      .switch{ align-self:flex-start }
+      
+      /* Mobile Stats */
+      .stats{ flex-direction:column; gap:16px; text-align:center; width:100% }
+      .divider{ width:100%; height:1px }
+      
+      /* Mobile Carousel */
+      .lp-track{ gap:16px }
+      .card{ width:90vw; max-width:320px }
+      .lp-nav{ display:none }
+      
+      /* Mobile Sections */
+      .section{ padding:60px 0 }
+      .section__tabs{ flex-wrap:wrap; gap:8px }
+      .tab{ padding:10px 16px; font-size:13px }
+      
+      /* Mobile Off-plan */
+      .op__panel{ padding:24px 20px }
+      .op__row-top{ grid-template-columns:48px 1fr 48px; gap:16px }
+      .op__navbtn{ width:48px; height:48px; font-size:20px }
+      .op__name{ font-size:24px }
+      .op__tabs{ gap:16px; font-size:13px; flex-direction:column; align-items:center }
+      .op__tab{ padding:12px 0; min-width:200px; text-align:center }
+      .op-card{ grid-template-columns:1fr; gap:20px; padding:20px }
+      .op-card__img{ min-height:200px }
+      
+      /* Mobile WhatsApp */
+      .whatsapp-float{ width:56px; height:56px; bottom:20px; right:20px }
+      .whatsapp-float img{ width:28px; height:28px }
+    }
+    
+    @media (max-width:480px){
+      .container{ padding:0 16px }
+      .hero{ height:90vh }
+      .stats{ padding:16px 20px }
+      .stat b{ font-size:24px }
+      .search{ padding:16px }
+      .card{ width:85vw }
+      .section{ padding:40px 0 }
+      .op__panel{ padding:20px 16px }
+      .filter-modal__content{ padding:20px }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .headline,.stats,.search,.cta-float{ animation:none }
+      .skel{ animation:none }
+      .filter-modal__content{ animation:none }
+    }
+    
+  </style>
+</head>
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container">
+
+      <div class="row">
+      <span class="lang-chip">
+       <img class="flag" src="https://flagcdn.com/gb.svg" alt="UK flag" />
+       English ▾
+      </span>
+      </div>
+</div>
+
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-row">
+      <img class="logo" src="./assets/logo.svg" alt="OIA Properties" />
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#" class="is-accent">RENT / BUY</a>
+        <a href="#">AREAS ▾</a>
+        <a href="#">PROJECTS ▾</a>
+        <a href="#">DEVELOPERS ▾</a>
+        <a href="#">LIST PROPERTY</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn primary" type="button">Free Consultation →</button>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <span></span>
+      </button>
+    </div>
+    
+<!-- Mobile Side Drawer -->
+<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="md-backdrop" data-close></div>
+  <aside class="md-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="md-close" data-close aria-label="Close">✕</button>
+    <nav class="md-links">
+      <a href="#" class="is-accent">RENT / BUY</a>
+      <a href="#">AREAS</a>
+      <a href="#">PROJECTS</a>
+      <a href="#">DEVELOPERS</a>
+      <a href="#">LIST PROPERTY</a>
+      <a href="#" style="color:var(--brand); font-weight:700">Free Consultation →</a>
+    </nav>
+  </aside>
+</div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__bg-img" id="parallax"></div>
+      <div class="hero__overlay"></div>
+    </div>
+
+    <div class="container hero__inner">
+      <h1 class="headline">DISCOVER YOUR PERFECT<br>HOME FOR THE FUTURE</h1>
+
+      <div class="stats" role="group" aria-label="Highlights">
+        <div class="stat"><b>5+</b><span>POPULAR AREAS</span></div>
+        <div class="divider" aria-hidden="true"></div>
+        <div class="stat"><b>11+</b><span>PROJECTS</span></div>
+        <div class="divider" aria-hidden="true"></div>
+        <div class="stat"><b>6+</b><span>YEARS EXPERIENCE</span></div>
+      </div>
+
+      <a class="cta-float" href="#">View All Projects →</a>
+    </div>
+
+    <div class="search-wrap">
+      <div class="container">
+        <div class="search">
+          <div class="search__tabs">
+            <div class="switch" role="tablist" aria-label="Listing type">
+              <button id="saleTab" class="active" role="tab" aria-selected="true" type="button">FOR SALE</button>
+              <button id="rentTab" role="tab" aria-selected="false" type="button">FOR RENT</button>
+            </div>
+            <a class="reset" href="#" id="resetBtn">↻ RESET FILTERS</a>
+          </div>
+
+          <!-- Desktop Search Grid -->
+          <form class="search__grid" id="heroSearch">
+            <input class="field" name="q" placeholder="Enter location, community or area" />
+            <select class="select" name="type">
+              <option value="">Property Type</option>
+              <option>Apartment</option><option>Villa</option><option>Townhouse</option>
+            </select>
+            <select class="select" name="beds">
+              <option value="">Bedrooms</option>
+              <option>1</option><option>2</option><option>3</option><option>4+</option>
+            </select>
+            <select class="select" name="size">
+              <option value="">Property Size</option>
+              <option>≤ 1000 sqft</option><option>1000–2000 sqft</option><option>2000+ sqft</option>
+            </select>
+            <select class="select" name="price">
+              <option value="">Price Range</option>
+              <option>≤ $500k</option><option>$500k–$1M</option><option>$1M+</option>
+            </select>
+            <button class="btn-search" type="submit">Search Properties</button>
+          </form>
+
+          <!-- Mobile Filter Button -->
+          <button class="mobile-filter-btn" id="mobileFilterBtn" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            Filter Properties
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile Filter Modal -->
+  <div class="filter-modal" id="filterModal">
+    <div class="filter-modal__content">
+      <div class="filter-modal__header">
+        <h3 class="filter-modal__title">Filter Properties</h3>
+        <button class="filter-close" id="filterClose" type="button">×</button>
+      </div>
+      
+      <form id="mobileFilterForm">
+        <div style="margin-bottom:20px">
+          <label style="display:block; margin-bottom:8px; font-weight:600; color:var(--ink)">Location</label>
+          <input class="field" name="q" placeholder="Enter location, community or area" />
+        </div>
+        
+        <div style="margin-bottom:20px">
+          <label style="display:block; margin-bottom:8px; font-weight:600; color:var(--ink)">Property Type</label>
+          <select class="select" name="type">
+            <option value="">All Types</option>
+            <option>Apartment</option><option>Villa</option><option>Townhouse</option>
+          </select>
+        </div>
+        
+        <div style="margin-bottom:20px">
+          <label style="display:block; margin-bottom:8px; font-weight:600; color:var(--ink)">Bedrooms</label>
+          <select class="select" name="beds">
+            <option value="">Any</option>
+            <option>1</option><option>2</option><option>3</option><option>4+</option>
+          </select>
+        </div>
+        
+        <div style="margin-bottom:20px">
+          <label style="display:block; margin-bottom:8px; font-weight:600; color:var(--ink)">Property Size</label>
+          <select class="select" name="size">
+            <option value="">Any Size</option>
+            <option>≤ 1000 sqft</option><option>1000–2000 sqft</option><option>2000+ sqft</option>
+          </select>
+        </div>
+        
+        <div style="margin-bottom:32px">
+          <label style="display:block; margin-bottom:8px; font-weight:600; color:var(--ink)">Price Range</label>
+          <select class="select" name="price">
+            <option value="">Any Price</option>
+            <option>≤ $500k</option><option>$500k–$1M</option><option>$1M+</option>
+          </select>
+        </div>
+        
+        <div style="display:flex; gap:12px">
+          <button type="button" id="clearFilters" style="flex:1; padding:16px; border:2px solid var(--gray-300); background:var(--white); color:var(--ink); border-radius:var(--radius-lg); font-weight:600; cursor:pointer">Clear All</button>
+          <button type="submit" style="flex:2; padding:16px; background:linear-gradient(135deg, var(--brand), var(--brand-light)); color:var(--white); border:none; border-radius:var(--radius-lg); font-weight:700; cursor:pointer">Apply Filters</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Latest Properties -->
+  <section class="section" id="latest">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="section-accent" aria-hidden="true"></span>
+          <h2>LATEST PROPERTIES</h2>
+        </div>
+        <p class="section-subtitle">
+          Discover our handpicked selection of premium properties in Dubai's most sought-after locations
+        </p>
+        <div class="section__tabs" id="lpTabs">
+          <button class="tab is-active" data-filter="sale">FOR SALE</button>
+          <button class="tab" data-filter="rent">FOR RENT</button>
+        </div>
+      </div>
+
+      <div class="lp-carousel" aria-roledescription="carousel">
+        <div class="lp-viewport">
+          <div class="lp-track" id="lpTrack">
+            <!-- Loading skeletons -->
+            <article class="card" aria-hidden="true">
+              <div class="card__media skel"></div>
+              <div class="card__body">
+                <div class="skel skel-line" style="width:60%"></div>
+                <div class="skel skel-line" style="width:40%"></div>
+                <div class="skel skel-line" style="width:70%"></div>
+                <div class="meta" style="margin-top:16px">
+                  <div class="skel" style="width:70px;height:16px;border-radius:8px"></div>
+                  <div class="skel" style="width:70px;height:16px;border-radius:8px"></div>
+                  <div class="skel" style="width:70px;height:16px;border-radius:8px"></div>
+                </div>
+                <div class="actions" style="margin-top:16px">
+                  <div class="skel skel-btn" style="flex:1"></div>
+                  <div class="skel skel-btn" style="flex:1"></div>
+                  <div class="skel skel-btn" style="flex:1"></div>
+                </div>
+              </div>
+            </article>
+            <article class="card" aria-hidden="true">
+              <div class="card__media skel"></div>
+              <div class="card__body">
+                <div class="skel skel-line" style="width:60%"></div>
+                <div class="skel skel-line" style="width:40%"></div>
+                <div class="skel skel-line" style="width:70%"></div>
+                <div class="meta" style="margin-top:16px">
+                  <div class="skel" style="width:70px;height:16px;border-radius:8px"></div>
+                  <div class="skel" style="width:70px;height:16px;border-radius:8px"></div>
+                  <div class="skel" style="width:70px;height:16px;border-radius:8px"></div>
+                </div>
+                <div class="actions" style="margin-top:16px">
+                  <div class="skel skel-btn" style="flex:1"></div>
+                  <div class="skel skel-btn" style="flex:1"></div>
+                  <div class="skel skel-btn" style="flex:1"></div>
+                </div>
+              </div>
+            </article>
+            <article class="card" aria-hidden="true">
+              <div class="card__media skel"></div>
+              <div class="card__body">
+                <div class="skel skel-line" style="width:60%"></div>
+                <div class="skel skel-line" style="width:40%"></div>
+                <div class="skel skel-line" style="width:70%"></div>
+                <div class="meta" style="margin-top:16px">
+                  <div class="skel" style="width:70px;height:16px;border-radius:8px"></div>
+                  <div class="skel" style="width:70px;height:16px;border-radius:8px"></div>
+                  <div class="skel" style="width:70px;height:16px;border-radius:8px"></div>
+                </div>
+                <div class="actions" style="margin-top:16px">
+                  <div class="skel skel-btn" style="flex:1"></div>
+                  <div class="skel skel-btn" style="flex:1"></div>
+                  <div class="skel skel-btn" style="flex:1"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="lp-nav">
+          <button class="lp-btn" id="lpPrev" aria-label="Previous properties">‹</button>
+          <button class="lp-btn" id="lpNext" aria-label="Next properties">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Off-Plan Projects -->
+  <section class="op" id="offplan">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="section-accent" aria-hidden="true"></span>
+          <h2>OFF‑PLAN PROJECTS</h2>
+        </div>
+        <p class="section-subtitle">
+          Invest in tomorrow's landmarks today with our exclusive collection of premium off-plan developments
+        </p>
+      </div>
+
+      <div class="op__panel">
+        <div class="op__row-top">
+          <button class="op__navbtn" id="opPrev" aria-label="Previous project">‹</button>
+          <div class="op__name" id="opName">SAADIYAT LAGOONS</div>
+          <button class="op__navbtn" id="opNext" aria-label="Next project">›</button>
+        </div>
+
+        <div class="op__tabs" id="opTabs">
+          <button class="op__tab is-active" data-bhk="4">4 BHK VILLA + MAID'S</button>
+          <button class="op__tab" data-bhk="5">5 BHK VILLA + MAID'S</button>
+          <button class="op__tab" data-bhk="6">6 BHK VILLA + MAID'S</button>
+        </div>
+
+        <div class="op-card" id="opCard">
+          <div class="op-card__text">
+            <p class="op-card__desc" id="opDesc">
+              Explore The Adventure Park, Stroll Across The Stunning Eco‑corniche,
+              Soak In Unparalleled Cultural Experiences—in A Choice Of 4 To 6‑bed
+              Villas Surrounded By Over 900,000m2 Of Protected Wilderness.
+            </p>
+
+            <ul class="op-list">
+              <li><b>Starting Price:</b> <span class="val" id="opPrice">AED 6,200,000</span></li>
+              <li><b>Bedrooms:</b> <span class="val" id="opBeds">4, 5, 6</span></li>
+              <li><b>Area Size From:</b> <span class="val" id="opArea">4,960 SQ. FT</span></li>
+            </ul>
+
+            <button class="op__cta" type="button">Book Your Property →</button>
+          </div>
+
+          <div class="op-card__img" id="opImage" role="img" aria-label="Project visualization"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/1234567890" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+  </a>
+<script src="./scripts/app.js"></script>
+
+</body>
+</html>
